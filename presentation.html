@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Healthray Project Presentation</title>
+  <!-- Modern Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* CSS Variables for Clean Color Palette */
+    :root {
+      --bg-gradient-dark: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #020617 100%);
+      --bg-gradient-light: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 50%, #f1f5f9 100%);
+      
+      --card-bg-dark: rgba(30, 41, 59, 0.45);
+      --card-bg-light: rgba(255, 255, 255, 0.7);
+      
+      --text-main-dark: #f8fafc;
+      --text-main-light: #0f172a;
+      
+      --text-muted-dark: #94a3b8;
+      --text-muted-light: #475569;
+      
+      --accent-primary: #14b8a6; /* Teal */
+      --accent-secondary: #6366f1; /* Indigo */
+      --accent-accent: #f43f5e; /* Rose */
+      
+      --border-dark: rgba(255, 255, 255, 0.08);
+      --border-light: rgba(0, 0, 0, 0.06);
+      
+      --shadow-dark: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      --shadow-light: 0 8px 32px 0 rgba(148, 163, 184, 0.15);
+      
+      /* Active state values */
+      --bg-gradient: var(--bg-gradient-dark);
+      --card-bg: var(--card-bg-dark);
+      --text-main: var(--text-main-dark);
+      --text-muted: var(--text-muted-dark);
+      --border-color: var(--border-dark);
+      --shadow: var(--shadow-dark);
+      
+      --font-headings: 'Outfit', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+    
+    [data-theme="light"] {
+      --bg-gradient: var(--bg-gradient-light);
+      --card-bg: var(--card-bg-light);
+      --text-main: var(--text-main-light);
+      --text-muted: var(--text-muted-light);
+      --border-color: var(--border-light);
+      --shadow: var(--shadow-light);
+    }
+    
+    /* Reset & Core Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+    
+    /* Header / Progress Section */
+    header {
+      padding: 1.5rem 2rem 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+    }
+    
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .logo-icon {
+      width: 2.25rem;
+      height: 2.25rem;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-family: var(--font-headings);
+      box-shadow: 0 0 15px rgba(20, 184, 166, 0.4);
+    }
+    
+    .logo-text {
+      font-family: var(--font-headings);
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--text-main), var(--accent-primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .btn-circle {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+    
+    .btn-circle:hover {
+      transform: scale(1.05);
+      border-color: var(--accent-primary);
+    }
+    
+    .progress-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: rgba(0, 0, 0, 0.1);
+      z-index: 100;
+    }
+    
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+      transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    /* Presentation Viewport */
+    .viewport {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 3rem;
+    }
+    
+    /* Slides & Animation */
+    .slide {
+      position: absolute;
+      width: 90%;
+      max-width: 1100px;
+      height: 80%;
+      max-height: 650px;
+      opacity: 0;
+      transform: translateY(20px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 1.5rem;
+      padding: 3rem;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    
+    .slide.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      z-index: 2;
+    }
+    
+    /* Typography on Slides */
+    .slide-title {
+      font-family: var(--font-headings);
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .slide-title span {
+      background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .slide-subtitle {
+      font-size: 1.125rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+    
+    /* Layout Helpers */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.5rem;
+    }
+    
+    .card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      height: 100%;
+    }
+    
+    [data-theme="light"] .card {
+      background: rgba(0, 0, 0, 0.02);
+    }
+    
+    .card-title {
+      font-family: var(--font-headings);
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .card-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    
+    /* Lists Styling */
+    ul.stylish-list {
+      list-style: none;
+    }
+    
+    ul.stylish-list li {
+      position: relative;
+      padding-left: 1.75rem;
+      margin-bottom: 0.75rem;
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+    
+    ul.stylish-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.45rem;
+      width: 8px;
+      height: 8px;
+      background: var(--accent-primary);
+      border-radius: 50%;
+    }
+    
+    /* Title Slide Specific */
+    .title-slide-content {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .title-slide-content h1 {
+      font-family: var(--font-headings);
+      font-size: 4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #22d3ee 0%, var(--accent-primary) 50%, var(--accent-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(34, 211, 238, 0.15));
+    }
+    
+    .title-tagline {
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+    }
+    
+    .title-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      width: 100%;
+      max-width: 800px;
+      margin-top: 1rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-color);
+    }
+    
+    .meta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    
+    .meta-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+    
+    .meta-value {
+      font-size: 1.05rem;
+      font-weight: 500;
+    }
+    
+    /* Table Styling for Test Slide */
+    .table-container {
+      width: 100%;
+      overflow-y: auto;
+      max-height: 380px;
+      border: 1px solid var(--border-color);
+      border-radius: 0.75rem;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.85rem;
+    }
+    
+    th, td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    th {
+      background: rgba(0, 0, 0, 0.2);
+      color: var(--text-main);
+      font-family: var(--font-headings);
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+    
+    [data-theme="light"] th {
+      background: rgba(0, 0, 0, 0.05);
+    }
+    
+    tr:last-child td {
+      border-bottom: none;
+    }
+    
+    .status-badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+    }
+    
+    .status-badge.pass {
+      background: rgba(20, 184, 166, 0.15);
+      color: #2dd4bf;
+    }
+    
+    .status-badge.fail {
+      background: rgba(244, 63, 94, 0.15);
+      color: #fb7185;
+    }
+    
+    /* Footer Navigation Panel */
+    footer {
+      padding: 1rem 2rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+    }
+    
+    .slide-counter {
+      font-family: var(--font-headings);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .btn-nav {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.6rem 1.2rem;
+      border-radius: 0.75rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 500;
+      box-shadow: var(--shadow);
+    }
+    
+    .btn-nav:hover {
+      border-color: var(--accent-primary);
+      transform: translateY(-1px);
+    }
+    
+    .btn-nav:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none !important;
+      border-color: var(--border-color) !important;
+    }
+    
+    .slide-select {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.6rem 1rem;
+      border-radius: 0.75rem;
+      outline: none;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-weight: 500;
+    }
+    
+    .slide-select:hover {
+      border-color: var(--accent-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Progress Bar -->
+  <div class="progress-container">
+    <div id="progress-bar" class="progress-bar"></div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="logo-container">
+      <div class="logo-icon">H</div>
+      <div class="logo-text">Healthray Analytics & Feedback</div>
+    </div>
+    <div class="header-controls">
+      <!-- Dark/Light Theme Toggle -->
+      <button id="theme-btn" class="btn-circle" title="Toggle Theme" aria-label="Toggle Theme">
+        <svg id="sun-icon" style="display:none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg id="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6.364 6.364 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <!-- Fullscreen Toggle -->
+      <button id="fullscreen-btn" class="btn-circle" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Viewport for slides -->
+  <main class="viewport">
+
+    <!-- Slide 1: Cover Slide -->
+    <section class="slide active">
+      <div class="title-slide-content">
+        <h1>HEALTHRAY</h1>
+        <div class="title-tagline">AI-Powered Hospital Information Management System (HIMS)</div>
+        <p style="font-size: 1.15rem; color: var(--accent-primary); font-weight: 500; margin-bottom: 2rem;">
+          Analytics Reports & Dynamic Patient Feedback Management Modules
+        </p>
+        
+        <div class="title-meta-grid">
+          <div class="meta-group">
+            <span class="meta-label">Submitted By</span>
+            <span class="meta-value">Pathak Aaditya Ravindraprasad</span>
+            <span class="meta-value" style="font-size: 0.9rem; color: var(--text-muted);">Exam Seat No: 29 | Enrollment No: R24110018000710037</span>
+          </div>
+          <div class="meta-group">
+            <span class="meta-label">Guides</span>
+            <span class="meta-value">Mr. Jonsan Devganiya (External)</span>
+            <span class="meta-value">Dr. Payal Joshi (Internal)</span>
+          </div>
+          <div class="meta-group">
+            <span class="meta-label">Company Partner</span>
+            <span class="meta-value">Bigscal Technologies Pvt. Ltd., Surat</span>
+          </div>
+          <div class="meta-group">
+            <span class="meta-label">Institution</span>
+            <span class="meta-value">Department of ICT, VNSGU, Surat</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 2: Introduction & Challenge -->
+    <section class="slide">
+      <h2 class="slide-title">Introduction & <span>Challenges</span></h2>
+      <div class="grid-2">
+        <div>
+          <h3 style="font-family: var(--font-headings); font-size: 1.5rem; margin-bottom: 1rem; color: var(--accent-primary);">Traditional System Pitfalls</h3>
+          <ul class="stylish-list">
+            <li><strong>Manual Operations:</strong> Generating analytical or operational charts requires heavy manual exports from siloed legacy platforms.</li>
+            <li><strong>Delayed Decisions:</strong> Hospital administrators lack real-time dashboard visualization for OPD, IPD, and billing data.</li>
+            <li><strong>Static Surveys:</strong> Collecting patient feedback via paper cards yields low response rates and delays complaint resolutions.</li>
+          </ul>
+        </div>
+        <div class="card" style="display: flex; flex-direction: column; justify-content: center;">
+          <h3 style="font-family: var(--font-headings); font-size: 1.5rem; margin-bottom: 1rem; color: var(--accent-secondary);">The Healthray HIMS Solution</h3>
+          <p style="line-height: 1.6; color: var(--text-muted);">
+            An AI-powered, cloud-hosted Hospital Information Management System that integrates clinical workflows (EMR, EHR, LIMS) with business analytics and automated, multi-channel customer communications to deliver data-driven healthcare.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: Customer & Company Profile -->
+    <section class="slide">
+      <h2 class="slide-title">Company & <span>Customer Profile</span></h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            Healthray Technologies Pvt. Ltd.
+          </h3>
+          <ul class="stylish-list" style="margin-top: 0.5rem; font-size: 0.9rem;">
+            <li>Headquarters: Station Road, Surat, Gujarat, India.</li>
+            <li>Business Core: Specialized AI-enabled HIMS cloud platforms.</li>
+            <li>Scale: Serves multiple specialties and healthcare organizations globally, supporting millions of patient records securely.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="card-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Target Customer Persona
+          </h3>
+          <ul class="stylish-list" style="margin-top: 0.5rem; font-size: 0.9rem;">
+            <li><strong>Hospitals & Clinics:</strong> Multi-specialty nodes needing centralized clinical, OPD, and billing dashboards.</li>
+            <li><strong>Diagnostic Labs:</strong> Facilities seeking sample tracing and SLA reports.</li>
+            <li><strong>Administrators:</strong> Leaders needing business intelligence visual widgets for prompt management action.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: Proposed System Scope & Objectives -->
+    <section class="slide">
+      <h2 class="slide-title">Proposed System: <span>Scope & Goals</span></h2>
+      <div class="slide-subtitle">A centralized Healthcare Analytics Dashboard and Patient Feedback tool integrated into HIMS.</div>
+      <div class="grid-3">
+        <div class="card">
+          <h4 class="card-title" style="color: var(--accent-primary);">Real-time BI</h4>
+          <p class="card-desc">Integrate database with Apache Superset to visualize real-time charts tracking revenue and occupancies.</p>
+        </div>
+        <div class="card">
+          <h4 class="card-title" style="color: var(--accent-secondary);">Dynamic Feedback</h4>
+          <p class="card-desc">Empower hospitals to build forms dynamically, customize clinical queries, and define workflow triggers.</p>
+        </div>
+        <div class="card">
+          <h4 class="card-title" style="color: var(--accent-accent);">Multi-Platform</h4>
+          <p class="card-desc">Deliver a seamless, responsive layout optimized for Web browsers, Android, and iOS mobile devices.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5: Environments & Technical Stack -->
+    <section class="slide">
+      <h2 class="slide-title">Environment & <span>Technical Stack</span></h2>
+      <div class="grid-2">
+        <div>
+          <h3 style="font-family: var(--font-headings); font-size: 1.4rem; margin-bottom: 0.75rem; color: var(--accent-primary);">Hardware Requirements</h3>
+          <ul class="stylish-list" style="font-size: 0.95rem;">
+            <li><strong>Processor:</strong> Core i3 / Dual-Core or higher.</li>
+            <li><strong>RAM:</strong> 8 GB Recommended for query analytics.</li>
+            <li><strong>Deployment:</strong> Dedicated Cloud Virtual Private Servers (VPS).</li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="font-family: var(--font-headings); font-size: 1.4rem; margin-bottom: 0.75rem; color: var(--accent-secondary);">Software Ecosystem</h3>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; font-size: 0.9rem;">
+            <div>
+              <p><strong>Database:</strong><br><span style="color: var(--text-muted);">MySQL / MongoDB</span></p>
+              <p style="margin-top: 0.5rem;"><strong>ORM Engine:</strong><br><span style="color: var(--text-muted);">Sequelize</span></p>
+            </div>
+            <div>
+              <p><strong>BI Layer:</strong><br><span style="color: var(--text-muted);">Apache Superset</span></p>
+              <p style="margin-top: 0.5rem;"><strong>APIs / Integration:</strong><br><span style="color: var(--text-muted);">REST, WhatsApp, SMS</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6: Analytics Reports - Clinical & Operational -->
+    <section class="slide">
+      <h2 class="slide-title">Analytics: <span>Clinical & Operational</span></h2>
+      <div class="grid-3">
+        <div class="card">
+          <h4 class="card-title">MIS Reports</h4>
+          <p class="card-desc">Summarized view of overall hospital operations: OPD registration patterns, IPD rates, average patient Length of Stay (LOS), and mortality tracking.</p>
+        </div>
+        <div class="card">
+          <h4 class="card-title">Clinical Operations</h4>
+          <p class="card-desc">Tracks critical resource utilization: ICU bed occupancies, ward assignments, surgeon performance, and Operation Theatre (OT) utilization schedules.</p>
+        </div>
+        <div class="card">
+          <h4 class="card-title">Laboratory Analytics</h4>
+          <p class="card-desc">Monitors laboratory workloads, sample collection bottlenecks, and pending clinical test status against SLA timeframes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7: Analytics Reports - Financial & Risk Alert -->
+    <section class="slide">
+      <h2 class="slide-title">Analytics: <span>Financial & Risk Controls</span></h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title" style="color: var(--accent-primary);">Financial Analysis & Collections</h3>
+          <ul class="stylish-list" style="font-size: 0.9rem; margin-top: 0.5rem;">
+            <li><strong>Revenue Analysis:</strong> Real-time billing tracking, average revenue per bed, and department-specific collections.</li>
+            <li><strong>Payment Modes:</strong> Performance comparison of cash, card, insurance, and UPI transactions.</li>
+            <li><strong>Doctor monthly MIS:</strong> Generates automated performance metrics matching consulting revenue.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="card-title" style="color: var(--accent-accent);">Risks & Alert Dashboard</h3>
+          <ul class="stylish-list" style="font-size: 0.9rem; margin-top: 0.5rem;">
+            <li><strong>Outstanding Balances:</strong> Highlights patients with pending balances exceeding specified thresholds.</li>
+            <li><strong>Insurance Status:</strong> Tracks pending claims, approvals, and dispute metrics.</li>
+            <li><strong>Safety Warnings:</strong> Monitors clinical readmission rates and medication anomalies.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8: Dynamic Patient Feedback Module -->
+    <section class="slide">
+      <h2 class="slide-title">Dynamic <span>Patient Feedback</span></h2>
+      <div class="grid-2">
+        <div>
+          <h3 style="font-family: var(--font-headings); font-size: 1.4rem; margin-bottom: 0.75rem; color: var(--accent-primary);">Feedback Workflow</h3>
+          <ul class="stylish-list" style="font-size: 0.95rem;">
+            <li><strong>Form Builder:</strong> Drag-and-drop builder to configure rating scales, text comments, and conditional questions per specialty.</li>
+            <li><strong>Trigger Events:</strong> Automatically registers hook events: OPD booking validation, patient discharge processes, or sample collection triggers.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="card-title" style="color: var(--accent-secondary);">Key Technical Capabilities</h3>
+          <ul class="stylish-list" style="font-size: 0.9rem; margin-top: 0.5rem;">
+            <li><strong>Channels:</strong> Automated message delivery via WhatsApp API, SMS Gateway, or direct HTML Emails.</li>
+            <li><strong>Multi-Tenancy:</strong> Strict isolation boundaries ensure Tenant A cannot access Tenant B's survey responses or configuration data.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9: Project Conclusion -->
+    <section class="slide">
+      <h2 class="slide-title">Project <span>Conclusion</span></h2>
+      <div class="card" style="padding: 2.5rem; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; height: 100%;">
+        <p style="font-size: 1.25rem; line-height: 1.8; color: var(--text-main); max-width: 800px; margin-bottom: 1.5rem;">
+          Healthray successfully integrates advanced Apache Superset business intelligence with a highly customizable dynamic patient feedback engine. By automating reporting and feedback workflows, it replaces legacy inefficiencies with real-time, data-driven insights.
+        </p>
+        <p style="font-size: 1.1rem; line-height: 1.6; color: var(--accent-primary); font-weight: 500; max-width: 700px;">
+          The cross-platform responsive interface ensures secure, real-time data access for administrators, doctors, and clinic managers, optimizing overall patient care and hospital workflows.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer Controls -->
+  <footer>
+    <div class="slide-counter">
+      Slide <span id="current-slide">1</span> of <span id="total-slides">9</span>
+    </div>
+    
+    <div class="nav-controls">
+      <!-- Previous Button -->
+      <button id="prev-btn" class="btn-nav" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        Prev
+      </button>
+      
+      <!-- Next Button -->
+      <button id="next-btn" class="btn-nav">
+        Next
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    // Elements Selection
+    const slides = document.querySelectorAll('.slide');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const currentSlideSpan = document.getElementById('current-slide');
+    const totalSlidesSpan = document.getElementById('total-slides');
+    const progressBar = document.getElementById('progress-bar');
+    const themeBtn = document.getElementById('theme-btn');
+    const sunIcon = document.getElementById('sun-icon');
+    const moonIcon = document.getElementById('moon-icon');
+    const fullscreenBtn = document.getElementById('fullscreen-btn');
+
+    let currentSlide = 0;
+    const totalSlides = slides.length;
+    
+    totalSlidesSpan.textContent = totalSlides;
+
+    // Slide Navigation Logic
+    function updateSlide() {
+      // Toggle Active Slide Class
+      slides.forEach((slide, idx) => {
+        if (idx === currentSlide) {
+          slide.classList.add('active');
+        } else {
+          slide.classList.remove('active');
+        }
+      });
+
+      // Update UI elements
+      currentSlideSpan.textContent = currentSlide + 1;
+
+      // Enable/Disable Nav buttons
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === totalSlides - 1;
+
+      // Update Progress Bar
+      const percentage = (currentSlide / (totalSlides - 1)) * 100;
+      progressBar.style.width = percentage + '%';
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) {
+        currentSlide++;
+        updateSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateSlide();
+      }
+    }
+
+    // Event Listeners
+    prevBtn.addEventListener('click', prevSlide);
+    nextBtn.addEventListener('click', nextSlide);
+
+    // Keyboard Event Handlers
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      }
+    });
+
+    // Theme Toggle Logic
+    let isDark = true;
+    themeBtn.addEventListener('click', () => {
+      isDark = !isDark;
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        sunIcon.style.display = 'none';
+        moonIcon.style.display = 'block';
+      } else {
+        document.documentElement.setAttribute('data-theme', 'light');
+        sunIcon.style.display = 'block';
+        moonIcon.style.display = 'none';
+      }
+    });
+
+    // Fullscreen Mode Toggle
+    fullscreenBtn.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => {
+          console.error(`Error attempting to enable fullscreen: ${err.message}`);
+        });
+      } else {
+        document.exitFullscreen();
+      }
+    });
+
+    // Initialize Progress Bar
+    updateSlide();
+  </script>
+</body>
+</html>
